@@ -46,7 +46,7 @@ print(sum(counts.values()))
 
 ## Seeds
 
-Pass `seed` to get the same counts on every run, which is what you want in tests. Without it each run draws fresh randomness. The same seed gives the same counts on the same backend.
+Pass `seed` to get the same counts on every run, which is what you want in tests. Without it each run draws fresh randomness. The same seed gives the same counts with the same qsengine version and backend. With `backend="auto"` the backend depends on the machine (a GPU is used from 14 qubits), so pass `backend="cpu"` when the counts must match on every machine.
 
 ## Bit order
 

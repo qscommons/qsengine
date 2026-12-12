@@ -20,7 +20,7 @@ use numpy::{IntoPyArray, PyArray1};
 use pyo3::exceptions::{PyMemoryError, PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
 use rand::SeedableRng;
-use rand::rngs::StdRng;
+use rand_chacha::ChaCha8Rng;
 use std::collections::HashMap;
 
 /// Bad user input becomes `ValueError`; GPU problems become `RuntimeError`.
@@ -231,7 +231,8 @@ impl PyQuantumCircuit {
     /// Returns a dict mapping bitstrings to counts, e.g. `{"00": 507, "11": 517}`.
     /// If the circuit measures into classical bits, the bitstrings are the
     /// classical bits (bit 0 rightmost); otherwise every qubit is measured at the
-    /// end (qubit 0 rightmost). Pass `seed` for reproducible results.
+    /// end (qubit 0 rightmost). Pass `seed` for reproducible results: the same seed gives the same counts
+    /// with the same qsengine version and backend.
     /// `backend` is "auto" (default), "cpu" or "gpu".
     #[pyo3(signature = (shots = 1024, seed = None, backend = "auto"))]
     fn run(&self, py: Python<'_>, shots: usize, seed: Option<u64>, backend: &str) -> PyResult<HashMap<String, usize>> {
@@ -241,8 +242,8 @@ impl PyQuantumCircuit {
         // Release the GIL so other Python threads keep running during the simulation.
         let counts = py.detach(move || {
             let mut rng = match seed {
-                Some(s) => StdRng::seed_from_u64(s),
-                None => StdRng::from_os_rng(),
+                Some(s) => ChaCha8Rng::seed_from_u64(s),
+                None => ChaCha8Rng::from_os_rng(),
             };
             circuit.run(shots, kind, &mut rng)
         })?;
