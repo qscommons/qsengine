@@ -807,6 +807,7 @@ dependencies = [
  "pollster",
  "pyo3",
  "rand",
+ "rand_chacha",
  "rayon",
  "wgpu",
 ]

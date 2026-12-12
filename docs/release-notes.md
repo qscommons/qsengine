@@ -1,5 +1,11 @@
 # Release notes
 
+## Unreleased
+
+### Changes
+
+- Seeded runs use the ChaCha8 random generator, so `run(seed=...)` gives the same counts after a dependency update. Counts for a given seed differ from 1.1.2. The docs now say the same seed gives the same counts with the same qsengine version and backend.
+
 ## Version 1.1.2
 
 ### Changes

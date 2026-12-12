@@ -13,7 +13,7 @@ qc = qsengine.QuantumCircuit(2)
 qc.h(0)
 qc.cx(0, 1)
 
-print(qc.run(shots=1000, seed=1))   # {'00': 513, '11': 487}
+print(qc.run(shots=1000, seed=1))   # {'00': 501, '11': 499}
 ```
 
 **Documentation and guides:** [qsengine.qscommons.org/docs](https://qsengine.qscommons.org/docs/)
@@ -86,7 +86,7 @@ print(qc.run(shots=1000, seed=1))   # bit 2 (leftmost) is 1 in every shot
 | Any 2x2 unitary | `unitary(matrix, target, controls=[])` |
 | Measurement | `measure(qubit, clbit)`, `measure_all()`, `reset(qubit)`, `with if_test(clbits, value):` |
 
-Bitstrings put **qubit 0 on the right**, the same convention as Qiskit. Pass `seed` to `run()` for repeatable counts.
+Bitstrings put **qubit 0 on the right**, the same convention as Qiskit. Pass `seed` to `run()` for repeatable counts: the same seed gives the same counts with the same qsengine version and backend.
 
 ### Choosing a backend
 

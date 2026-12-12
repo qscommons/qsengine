@@ -158,7 +158,7 @@ Raises ValueError if the matrix is not 2x2 or not unitary, or a qubit is out of 
 
 ### `qc.run(shots=1024, seed=None, backend="auto")`
 
-Simulate the circuit shots times and count the results. If the circuit measures, the bitstrings are its classical bits; otherwise every qubit is measured at the end. A circuit that measures part-way is simulated once per shot. Pass seed for repeatable counts.
+Simulate the circuit shots times and count the results. If the circuit measures, the bitstrings are its classical bits; otherwise every qubit is measured at the end. A circuit that measures part-way is simulated once per shot. Pass seed for repeatable counts: the same seed gives the same counts with the same qsengine version and backend.
 
 Returns `dict[str, int]` mapping bitstrings (bit 0 on the right) to counts.
 

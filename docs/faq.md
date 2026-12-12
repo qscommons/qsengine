@@ -28,7 +28,7 @@ In our benchmark the GPU backend is 3 to 8 times faster from 14 qubits. The CPU 
 
 ## Will the same seed give the same counts?
 
-Yes. `run(seed=42)` returns identical counts every time on the same backend.
+Yes, with the same qsengine version and backend. `run(seed=42)` returns identical counts every time, on any machine, because qsengine uses a fixed random generator (ChaCha8). A new qsengine release may change the counts, and says so in its release notes. With `backend="auto"`, a machine with a GPU samples 14 or more qubits from 32-bit probabilities and one without from 64-bit, so the counts can differ; pass `backend="cpu"` for the same counts everywhere.
 
 ## Can I measure part-way through a circuit?
 

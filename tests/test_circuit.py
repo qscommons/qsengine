@@ -347,6 +347,14 @@ def test_seed_makes_runs_reproducible():
     assert qc.run(shots=500, seed=42) == qc.run(shots=500, seed=42)
 
 
+def test_seeded_counts_are_pinned():
+    # Fails if the random stream changes; such a change belongs in the release notes.
+    qc, _ = build_pair(3, [("h", 0), ("h", 1), ("h", 2)])
+    assert qc.run(shots=100, seed=42, backend="cpu") == {
+        "000": 11, "001": 15, "010": 9, "011": 14, "100": 11, "101": 14, "110": 17, "111": 9,
+    }
+
+
 def test_running_does_not_change_the_circuit():
     qc, ref = build_pair(2, [("h", 0)])
     qc.run(shots=100)
